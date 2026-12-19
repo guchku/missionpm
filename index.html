@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mission Polymath — Siddham</title>
+<meta name="claude:search" content="Mission Polymath is Siddham's personal journal and knowledge archive: journal entries, a music lab, an ideas vault and a reading room. Dark academia and underground editorial look with serif type. A documentation of becoming.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--bg2:#141416;--line:#2a2a2d;--tx:#ece8e1;--mu:#8d8a85;--ch:#b9bcc2;--ser:'Cormorant Garamond',Georgia,serif;--san:'Inter',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root,:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:300 16px/1.7 var(--san);min-height:100vh;
+background-image:radial-gradient(ellipse at 15% 0,#1a1a1d 0,transparent 55%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:50;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);background:rgba(11,11,12,.92);backdrop-filter:blur(8px);z-index:20;flex-wrap:wrap;gap:10px}
+.logo{font:500 13px var(--san);letter-spacing:.4em;text-transform:uppercase}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu);padding:4px 0;border-bottom:1px solid transparent;transition:.3s}
+nav a:hover,nav a.on{color:var(--tx);border-color:var(--ch)}
+main{max-width:1100px;margin:0 auto;padding:0 5vw 120px;animation:in .8s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.hero{padding:14vh 0 8vh;position:relative}
+.hero small{letter-spacing:.5em;font-size:11px;color:var(--mu);text-transform:uppercase}
+.hero h1{font:400 clamp(3.4rem,13vw,10rem)/.9 var(--ser);margin:.25em 0 .1em;letter-spacing:-.02em;background:linear-gradient(100deg,#f2efe9 30%,#8f939b 55%,#f2efe9 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{font:italic 400 clamp(1.3rem,3vw,2rem) var(--ser);color:var(--ch);margin:0}
+.intro{display:grid;grid-template-columns:1fr 2fr;gap:6vw;border-top:1px solid var(--line);padding-top:36px;margin-top:6vh}
+.intro p{font:400 1.35rem/1.65 var(--ser);margin:0 0 1em;color:#d8d4cc}
+h3.sec{font:500 11px var(--san);letter-spacing:.35em;text-transform:uppercase;color:var(--mu);margin:70px 0 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.t{font:400 clamp(2rem,5vw,3.4rem)/1.05 var(--ser);margin:60px 0 10px}
+.lead{color:var(--mu);max-width:560px;margin:0 0 30px}
+.list .it{display:grid;grid-template-columns:90px 1fr auto;gap:24px;padding:26px 0;border-top:1px solid var(--line);cursor:pointer;transition:.35s}
+.it:hover{padding-left:14px;background:linear-gradient(90deg,#17171a,transparent)}
+.it .d{font-size:11px;letter-spacing:.15em;color:var(--mu);text-transform:uppercase;padding-top:8px}
+.it h4{font:400 1.7rem/1.15 var(--ser);margin:0 0 6px}
+.it p{margin:0;color:var(--mu);font-size:14px;max-width:620px}
+.meta{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ch)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.chip{border:1px solid var(--line);padding:6px 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);background:none;cursor:pointer;font-family:var(--san);transition:.3s}
+.chip:hover,.chip.on{color:var(--bg);background:var(--ch);border-color:var(--ch)}
+input,textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--tx);padding:12px 14px;font:300 15px var(--san);border-radius:0;margin:0 0 12px}
+input:focus,textarea:focus,select:focus{outline:1px solid var(--ch)}
+textarea{min-height:200px;resize:vertical;font-family:var(--ser);font-size:19px;line-height:1.6}
+.btn{background:none;border:1px solid var(--ch);color:var(--tx);padding:10px 22px;font:400 11px var(--san);letter-spacing:.25em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--ch);color:var(--bg)}.btn.g{border-color:var(--line);color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--bg);padding:28px;min-height:170px;position:relative}
+.card h4{font:400 1.5rem/1.2 var(--ser);margin:6px 0 10px}.card p{margin:0 0 8px;color:#b5b1aa;font-size:14px;white-space:pre-wrap}
+.card.big{cursor:pointer}.card.big:hover{background:var(--bg2)}
+.art{max-width:680px;margin:8vh 0 0 8%}
+.art h1{font:400 clamp(2.4rem,6vw,4.2rem)/1.05 var(--ser);margin:14px 0 18px}
+.art .body p{font:400 1.3rem/1.85 var(--ser);color:#dedad2;margin:0 0 1.3em}
+.art .body p:first-child::first-letter{font-size:4.2rem;float:left;line-height:.8;padding:6px 10px 0 0;color:var(--ch)}
+.art img{width:100%;margin:10px 0 30px;filter:grayscale(.8) contrast(1.05)}
+.tag{font-size:11px;color:var(--mu);margin-right:12px}
+.ed{display:flex;gap:10px;margin-top:30px}
+.empty{color:var(--mu);font:italic 1.3rem var(--ser);padding:40px 0;border-top:1px solid var(--line)}
+dialog{background:var(--bg);color:var(--tx);border:1px solid var(--ch);width:min(680px,94vw);max-height:92vh;padding:30px;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{border-top:1px solid var(--line);padding:30px 5vw;color:var(--mu);font:italic 1.1rem var(--ser);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer button{font:11px var(--san);letter-spacing:.2em;text-transform:uppercase;background:none;border:0;color:var(--mu);cursor:pointer}
+@media(max-width:720px){.intro{grid-template-columns:1fr}.it{grid-template-columns:1fr;gap:6px}.art{margin-left:0}.r{grid-template-columns:1fr}nav{gap:14px}}
+:root{--bg:#000;--bg2:#000;--line:#fff;--tx:#fff;--mu:#9b9b9b;--ch:#fff;--san:'Space Mono',ui-monospace,monospace;--dis:'Anton',Impact,sans-serif}
+body{background:#000;background-image:none;font:400 14px/1.7 var(--san)}body::after{opacity:.15}
+header{background:#000;border-bottom:1px solid #fff}.logo{font:400 20px var(--dis);letter-spacing:.08em}nav a{font-family:var(--san)}
+main{overflow-x:clip}
+.t{font:400 clamp(3.2rem,14vw,10rem)/.85 var(--dis);text-transform:uppercase;margin:50px 0 18px}
+h3.sec{border-bottom:1px solid #fff;padding-bottom:10px}.lead,.it p{color:#cfcfcf}
+.hero2{position:relative;height:100svh;min-height:560px;margin:0 -5vw;overflow:hidden;border-bottom:1px solid #fff}.col{position:absolute;inset:0}
+.tl{position:absolute;padding:10px;background:#000;color:#fff;border:1px solid #fff;display:block;transition:scale .3s}.tl.w{background:#fff;color:#000}
+.tl::before{content:'';position:absolute;inset:0;opacity:.3}.tl b,.tl i{position:relative;display:block}
+.tl b{font:400 clamp(1.1rem,3vw,2rem)/1 var(--dis);letter-spacing:.02em;word-break:break-all}
+.tl i{font:normal 9px var(--san);text-transform:uppercase;letter-spacing:.15em;opacity:0;max-height:0;transition:.3s}
+.tl:hover,.tl:focus{z-index:5;scale:1.12;outline:0}.tl:hover i,.tl:focus i{opacity:1;max-height:30px;margin-top:6px}
+.t0::before{background:radial-gradient(currentColor 1px,transparent 1.6px) 0 0/7px 7px}.t1::before{background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 6px)}.t3::before{background:repeating-linear-gradient(45deg,currentColor 0 2px,transparent 2px 9px)}
+.ph{padding:0}.ph::before{display:none}.ph img{width:100%;display:block;filter:grayscale(1) contrast(1.35)}
+.mega{position:absolute;left:0;right:0;bottom:2vh;margin:0;font:400 25vw/.8 var(--dis);mix-blend-mode:difference;pointer-events:none;z-index:4;text-transform:uppercase;letter-spacing:-.02em;color:#fff}
+.mega span{display:block;white-space:nowrap}.mega span+span{margin-left:-1vw}.mega:hover span:first-child{animation:gl .4s steps(2) 2}
+@keyframes gl{50%{transform:translateX(-1.5vw);clip-path:inset(30% 0 40% 0)}}
+.sub{position:absolute;top:18px;left:5vw;z-index:6;background:#000;padding:10px 14px;border:1px solid #fff;max-width:340px;font:italic 400 1.25rem/1.3 'Cormorant Garamond',serif}
+.sub b{font:normal 700 12px var(--san);text-transform:uppercase;letter-spacing:.2em;border-bottom:1px solid #fff}
+.lab{position:absolute;right:5vw;top:18px;z-index:6;font-size:10px;letter-spacing:.3em;text-transform:uppercase;background:#000;padding:4px 8px}
+.mq{margin:0 -5vw;overflow:hidden;background:#fff;color:#000;white-space:nowrap;font:400 2rem/1 var(--dis);padding:10px 0}.mq div{display:inline-block;animation:mq 40s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.intro.inv{background:#fff;color:#000;margin:0 -5vw;padding:50px 5vw;border:0}.intro.inv p,.intro.inv .meta{color:#000}.intro.inv .chip{color:#000;border-color:#000}
+.it:hover{background:#fff;color:#000;padding-left:14px}.it:hover *{color:#000!important}
+.it h4,.card h4,.art h1{font:400 1.9rem/1.1 var(--dis);text-transform:uppercase}.art h1{font-size:clamp(2.6rem,8vw,5rem)}
+.card.big:hover{background:#fff;color:#000}
+.rm{min-height:240px;overflow:hidden;--f:#fff;--b:#000;background-color:var(--b);color:var(--f);display:flex;flex-direction:column;justify-content:flex-end;gap:6px}.rm.w{--f:#000;--b:#fff}.rm:hover{--f:#000;--b:#fff}.rm.w:hover{--f:#fff;--b:#000}
+.rm *{color:var(--f)!important;background:var(--b);align-self:flex-start;padding:0 6px}.rm h4{font-size:2.6rem}
+.r0{background-image:repeating-linear-gradient(90deg,var(--f) 0 1px,transparent 1px 12px)}.r1{background-image:radial-gradient(var(--f) 1.5px,transparent 2px);background-size:10px 10px}
+.r2{background-image:linear-gradient(var(--f) 1px,transparent 1px),linear-gradient(90deg,var(--f) 1px,transparent 1px);background-size:20px 20px}.r3{background-image:conic-gradient(var(--f) 25%,transparent 0 50%,var(--f) 0 75%,transparent 0);background-size:36px 36px}
+.r4{background-image:repeating-linear-gradient(0deg,var(--f) 0 2px,transparent 2px 7px)}.r5{background-image:repeating-radial-gradient(circle at 80% 120%,var(--f) 0 2px,transparent 2px 14px)}
+.r6{background-image:repeating-linear-gradient(45deg,var(--f) 0 6px,transparent 6px 16px)}.r7{background-image:radial-gradient(circle at 30% 30%,var(--f) 0 18%,transparent 19%),repeating-linear-gradient(90deg,var(--f) 0 1px,transparent 1px 6px)}
+#cur{position:fixed;left:-50px;top:0;width:14px;height:14px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:200;transform:translate(-50%,-50%);transition:width .2s,height .2s}#cur.big{width:56px;height:56px}
+#pg{position:fixed;top:0;left:0;height:3px;background:#fff;z-index:300;width:0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.rv.vis{opacity:1;transform:none}
+.q{margin:44px 0;padding:6px 0 6px 22px;border-left:3px solid #fff;font:italic 400 clamp(1.4rem,3.4vw,2.2rem)/1.3 'Cormorant Garamond',serif;max-width:760px}.q cite{display:block;margin-top:10px;font:normal 11px var(--san);letter-spacing:.25em;text-transform:uppercase;color:var(--mu)}
+.vg{margin:34px 0}.vx{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:6px}
+.vt{position:relative;min-height:88px;display:flex;flex-direction:column;justify-content:flex-end}.vt b{text-transform:uppercase;word-break:normal;font-size:1.2rem}
+@media(pointer:coarse){#cur{display:none}}
+@media(max-width:720px){.hero2{height:92svh}.mega{font-size:27vw;bottom:14vh}.sub{top:auto;bottom:0;left:0;right:0;max-width:none;border-width:1px 0 0}.lab{display:none}.tl{max-width:120px;padding:6px}.mq{font-size:1.4rem}.rm{min-height:180px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style><link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"></head><body>
+<header><a class="logo" href="#home">Mission Polymath</a><nav id="nav"></nav></header>
+<main id="m"></main>
+<footer><span id="fq">Not a destination. A lifelong experiment.</span><span id="adm"></span></footer>
+<dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const CATS=["Philosophy","Psychology","Music","Cinema","Literature","Science","Body","Creative Work"];
+const GEN=["Rock","Pop","R&B","Hip-hop"];
+const NAV=[["home","Home"],["journal","Journal"],["archive","Rooms"],["lab","Music Lab"],["vault","Ideas Vault"],["reading","Reading Room"],["about","About"]];
+const TYPES={journal:"Journal entry",idea:"Idea",book:"Book",track:"Music project"};
+let items=[],db=null,assets=null,canEdit=false,loaded=false,view={q:"",cat:""};
+const $=s=>document.querySelector(s);
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=t=>new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const mins=b=>Math.max(1,Math.round((b||"").split(/\s+/).length/200))+" min read";
+const paras=b=>String(b||"").split(/\n\s*\n/).map(p=>"<p>"+E(p).replace(/\n/g,"<br>")+"</p>").join("");
+const of=t=>items.filter(i=>i.type===t).sort((a,b)=>b.created-a.created);
+const match=i=>!view.q||[i.title,i.body,i.cat,i.notes,i.author,(i.tags||[]).join(" ")].join(" ").toLowerCase().includes(view.q.toLowerCase());
+const NAMES=[["NIETZSCHE","Philosophy"],["CAMUS","Philosophy / Literature"],["JUNG","Psychology"],["KUBRICK","Cinema"],["COBAIN","Music"],["BOWIE","Music"],["TARKOVSKY","Cinema"],["DOSTOEVSKY","Literature"],["RADIOHEAD","Music"],["FRANKL","Psychology"],["KAFKA","Literature"],["SATYAJIT RAY","Cinema"],["PINK FLOYD","Music"],["SPINOZA","Philosophy"]];
+const ROOMS=[["Philosophy","Ideas, thinkers, existential questions."],["Psychology","A laboratory of behaviour, cognition and self-understanding."],["Music","Songwriting, practice, recording, listening."],["Cinema","A film archive and storytelling laboratory."],["Literature","Books, poetry, notes, quotes."],["Science","Physics, discoveries, questions about reality."],["Body","Fitness, health, strength, discipline."],["Creative Work","Original songs, writing, films, experiments."]];
+const HN=()=>tx("hero-names",NAMES.map(n=>n.join(" | ")).join("\n")).split("\n").map(l=>l.split("|").map(s=>s.trim())).filter(p=>p[0]).map(p=>[p[0],p[1]||"Mind"]);
+const collage=()=>{const ph=items.flatMap(i=>imgs(i)).slice(0,4).map((x,k)=>`<div class="tl w ph" data-d="${20+k*9}" style="left:${[8,62,36,80][k]}%;top:${[52,8,60,48][k]}%;width:${[150,130,170,120][k]}px;rotate:${[-5,4,-3,6][k]}deg"><img src="${E(BLOB(x))}" alt=""></div>`).join("");return HN().map((n,k)=>`<div class="tl ${k%3==0?"w":""} t${k%4}" tabindex="0" data-d="${10+(k*7)%32}" style="left:${(k*37)%82}%;top:${(k*23)%70}%;width:${100+(k*19)%90}px;rotate:${(k*29)%24-12}deg"><b>${n[0]}</b><i>${n[1]}</i></div>`).join("")+ph};
+const QS=[["The unexamined life is not worth living.","Socrates"],["He who has a why to live can bear almost any how.","Nietzsche"],["One must imagine Sisyphus happy.","Camus"],["Man is condemned to be free.","Sartre"],["Life can only be understood backwards; but it must be lived forwards.","Kierkegaard"],["Anxiety is the dizziness of freedom.","Kierkegaard"],["Do not weep; do not wax indignant. Understand.","Spinoza"],["The first principle is that you must not fool yourself.","Richard Feynman"],["In the midst of winter, I found there was, within me, an invincible summer.","Camus"],["Whereof one cannot speak, thereof one must be silent.","Wittgenstein"],["We suffer more often in imagination than in reality.","Seneca"],["I think, therefore I am.","Descartes"],["Without music, life would be a mistake.","Nietzsche"],["Doubt is not a pleasant condition, but certainty is absurd.","Voltaire"],["Know thyself.","Inscribed at Delphi"]];QS.push(["Philosophy begins in wonder.","Plato"],["No man ever steps in the same river twice.","Heraclitus"],["The owl of Minerva spreads its wings only with the falling of the dusk.","Hegel"],["Talent hits a target no one else can hit; genius hits a target no one else can see.","Schopenhauer"],["You must have chaos within you to give birth to a dancing star.","Nietzsche"],["There are no facts, only interpretations.","Nietzsche"],["He who fights with monsters should be careful lest he become a monster.","Nietzsche"],["The struggle itself toward the heights is enough to fill a man's heart.","Camus"],["Existence precedes essence.","Sartre"],["One is not born, but rather becomes, a woman.","Simone de Beauvoir"],["All things excellent are as difficult as they are rare.","Spinoza"],["Philosophers have only interpreted the world; the point is to change it.","Karl Marx"],["When we are no longer able to change a situation, we are challenged to change ourselves.","Viktor Frankl"],["Everything that irritates us about others can lead us to an understanding of ourselves.","Carl Jung"],["Pain and suffering are always inevitable for a large intelligence and a deep heart.","Dostoevsky"],["A book must be the axe for the frozen sea within us.","Franz Kafka"],["The limits of my language mean the limits of my world.","Wittgenstein"],["What stands in the way becomes the way.","Marcus Aurelius"],["Reason is, and ought only to be the slave of the passions.","David Hume"],["Dare to know. Have courage to use your own understanding.","Immanuel Kant"],["Extraordinary claims require extraordinary evidence.","Carl Sagan"],["Nature cannot be fooled.","Richard Feynman"],["The important thing is not to stop questioning.","Albert Einstein"],["Pain is inevitable. Suffering is optional.","Haruki Murakami"],["I don't know where I'm going from here, but I promise it won't be boring.","David Bowie"],["Man is by nature a political animal.","Aristotle"]);
+let fi=0;const CG={Philosophy:0,Psychology:1,Literature:2,Music:3,Cinema:5};
+const allQ=()=>[...QS,...of("quote").map(i=>{const p=String(i.body).split("|");return[p[0].trim(),(p[1]||"Unknown").trim()]})];
+const vox2=()=>{const sp=s=>String(s).split(",").map(n=>n.trim()).filter(Boolean);const gs=VOX.map(([g,s],x)=>[g,sp(tx("vox-"+x,s)),x]);gs.push(["More minds",sp(tx("vox-more","")),"more"]);of("journal").forEach(j=>{const a=(j.author||"").trim();if(!a||!j.cat)return;let g=gs[CG[j.cat]]||gs.find(q=>q[0]===j.cat);if(!g){g=[j.cat,[],null];gs.push(g)}if(!g[1].some(n=>n.toLowerCase()===a.toLowerCase()))g[1].push(a)});return gs.filter(g=>g[1].length||(canEdit&&g[2]!==null)).map(([g,ns,x])=>`<div class="vg"><div class="meta">${E(g)}${x!==null?eb("vox-"+x):""}</div><div class="vx">${ns.map((n,k)=>`<div class="tl vt ${k%3==1?"w":""} t${k%4}" tabindex="0" style="rotate:${[-1.2,.8,-.6,1.1][k%4]}deg"><b>${E(n)}</b><i>${E(g)}</i></div>`).join("")}</div></div>`).join("")};
+const VOX=[["Philosophers","Friedrich Nietzsche,Albert Camus,Jean-Paul Sartre,Simone de Beauvoir,Søren Kierkegaard,Plato,Aristotle,Socrates,Hegel,Schopenhauer,Spinoza,Karl Marx"],["Psychologists & Thinkers","Carl Jung,Sigmund Freud,Viktor Frankl,Erich Fromm,William James,Rollo May"],["Writers & Poets","Fyodor Dostoevsky,Franz Kafka,Sylvia Plath,Virginia Woolf,Haruki Murakami,Charles Bukowski,Jaun Elia,Dushyant Kumar"],["Musicians & Artists","Kurt Cobain,John Lennon,Paul McCartney,David Bowie,Thom Yorke,Elliott Smith,Jim Morrison,Freddie Mercury,Jeff Buckley,J. Cole,Kanye West,Juice WRLD,Arijit Singh,KK,Mohit Chauhan"],["Bands","The Beatles,Pink Floyd,Radiohead,The 1975,Nirvana,Arctic Monkeys,The Smiths,Led Zeppelin"],["Cinema & Filmmaking","Stanley Kubrick,Christopher Nolan,David Lynch,Charlie Chaplin,Akira Kurosawa,Ingmar Bergman,Satyajit Ray,Andrei Tarkovsky"],["Fictional & Literary Worlds","Raskolnikov,Meursault,Gregor Samsa,Holden Caulfield,Tyler Durden,BoJack Horseman,Rust Cohle"]];
+const vox=()=>VOX.map(([g,s])=>`<div class="vg"><div class="meta">${E(g)}</div><div class="vx">${s.split(",").map((n,k)=>`<div class="tl vt ${k%3==1?"w":""} t${k%4}" tabindex="0" style="rotate:${[-1.2,.8,-.6,1.1][k%4]}deg"><b>${E(n)}</b><i>${E(g)}</i></div>`).join("")}</div></div>`).join("");
+const DEF={};const tx=(k,d)=>{DEF[k]=d;const s=items.find(i=>i.id===k&&i.type==="site");return s?s.body:d};
+const eb=k=>canEdit?` <button class="chip" data-txt="${k}">Edit text</button>`:"";
+const P=(k,d)=>paras(tx(k,d))+eb(k);
+const L=(k,d)=>`<p class="lead">${E(tx(k,d))}${eb(k)}</p>`;
+const imgs=i=>i.imgs||(i.img?[i.img]:[]);
+const tags=i=>(i.tags||[]).map(t=>`<span class="tag">#${E(t)}</span>`).join("");
+const allCats=()=>[...new Set([...CATS,...items.map(i=>i.cat).filter(Boolean)])];
+function search(ph){return `<input id="q" placeholder="${ph}" value="${E(view.q)}">`}
+function chips(list,key){return `<div class="chips"><button class="chip ${view[key]?"":"on"}" data-k="${key}" data-v="">All</button>${list.map(c=>`<button class="chip ${view[key]===c?"on":""}" data-k="${key}" data-v="${E(c)}">${E(c)}</button>`).join("")}</div>`}
+function row(i){return `<div class="it" data-go="e-${i.id}"><div class="d">${fmt(i.created)}</div><div>${imgs(i)[0]?`<img src="${E(BLOB(imgs(i)[0]))}" alt="" style="width:100%;max-height:200px;object-fit:cover;filter:grayscale(.8);margin-bottom:12px">`:""}<h4>${E(i.title)}</h4><p>${E((i.body||"").slice(0,170))}${(i.body||"").length>170?"…":""}</p><div style="margin-top:8px">${tags(i)}</div></div><div class="meta">${E(i.cat||"")}<br>${mins(i.body)}</div></div>`}
+function addBtn(t,l){return canEdit?`<button class="btn" data-new="${t}">+ ${l}</button>`:""}
+function status(){return loaded?"":`<div class="empty">Opening the archive…</div>`}
+const V={
+home(){const j=of("journal").slice(0,3);return `<section class="hero2"><div class="col" id="col">${collage()}</div><p class="sub">An attempt to become a complete human being.<br><b id="rw">Philosophy</b></p><small class="lab">Siddham · Archive 001 · Scroll ↓</small>${canEdit?`<div style="position:absolute;right:5vw;top:58px;z-index:8;text-align:right"><button class="btn" data-txt="hero-names">+ Add names here</button><div class="meta" style="background:#000;margin-top:4px">one per line: Name | field</div></div>`:""}<h1 class="mega"><span>Mission</span><span>Polymath</span></h1></section><div class="mq"><div>${"PHILOSOPHY ✶ MUSIC ✶ CINEMA ✶ SCIENCE ✶ BODY ✶ LITERATURE ✶ LIFE ✶ ".repeat(6)}</div></div><h3 class="sec"><span>The voices in the room</span><span>always growing</span></h3><div id="vox">${vox2()}</div>
+<section class="intro inv"><div class="meta">The philosophy</div><div>${P("home-intro","This is a personal space for thoughts, learning, music and evolution. I’m not trying to know everything. I’m trying to stay curious enough to keep learning, and to connect ideas that don’t seem to belong together.\n\nNothing here is finished. It’s a commonplace book, a creative laboratory and an artist’s diary, kept in public by someone still figuring it out.")}</div></section>
+<h3 class="sec"><span>Latest from the journal</span><a href="#journal">All entries →</a></h3>
+<div class="list">${j.length?j.map(row).join(""):(loaded?`<div class="empty">The first entry hasn’t been written yet.${canEdit?" Start one from the Journal.":""}</div>`:status())}</div>`},
+journal(){const l=of("journal").filter(i=>match(i)&&(!view.cat||i.cat===view.cat));return `<h1 class="t">The Journal</h1>${L("lead-journal","Thoughts, lessons, failures, observations. Things I don’t want to forget.")}<div style="display:flex;gap:12px;flex-wrap:wrap">${addBtn("journal","New entry")}</div><br>${search("Search every entry…")}${chips(allCats(),"cat")}<div class="list">${l.length?l.map(row).join(""):`<div class="empty">${loaded?"Nothing found.":"Opening the archive…"}</div>`}</div>`},
+archive(){const j=of("journal");return `<h1 class="t">Eight Rooms</h1>${L("lead-archive","Categories grow as my interests do. Open one to see everything filed under it.")}<div class="grid">${allCats().map((c,x)=>{const n=j.filter(i=>i.cat===c).length;const rd=(ROOMS.find(r=>r[0]===c)||[])[1]||"Uncharted territory.";return `<div class="card big rm r${x%8} ${x%3==1?"w":""}" data-cat="${E(c)}"><div class="meta">Room ${String(x+1).padStart(2,"0")} · ${n} ${n==1?"entry":"entries"}</div><h4>${E(c)}</h4><p>${E(rd)}</p></div>`}).join("")}</div>`},
+lab(){const l=of("track").filter(match).filter(i=>!view.cat||i.cat===view.cat);return `<h1 class="t">The Music Lab</h1>${L("lead-lab","Projects, unreleased tracks, songwriting experiments, production notes, influences and lessons.")}${addBtn("track","New project")}<br><br>${search("Search the lab…")}${chips(GEN,"cat")}<div class="grid">${l.length?l.map(i=>`<div class="card big" data-go="e-${i.id}"><div class="meta">${E(i.cat||"")} · ${E(i.status||"")}</div><h4>${E(i.title)}</h4><p>${E((i.body||"").slice(0,140))}</p></div>`).join(""):`<div class="card"><p>${loaded?"Nothing in the lab yet.":"Opening the archive…"}</p></div>`}</div>`},
+vault(){const l=of("idea").filter(match);const ts=[...new Set(of("idea").flatMap(i=>i.tags||[]))];return `<h1 class="t">The Ideas Vault</h1>${L("lead-vault","Quick captures: questions, quotes, observations, half-formed thoughts.")}${canEdit?`<div style="margin-bottom:30px"><textarea id="qi" style="min-height:90px;font-size:17px" placeholder="Capture it before it escapes…"></textarea><input id="qt" placeholder="tags, comma separated"><button class="btn" id="qs">Save to vault</button> <button class="btn g" data-new="idea">Full idea + photos</button></div>`:""}${search("Search the vault…")}${ts.length?`<div class="chips">${ts.map(t=>`<button class="chip" data-q="${E(t)}">#${E(t)}</button>`).join("")}</div>`:""}<div class="grid">${l.length?l.map(i=>`<div class="card">${imgs(i).map(x=>`<img src="${E(BLOB(x))}" alt="" style="width:100%;margin-bottom:10px;filter:grayscale(.8)">`).join("")}<p>${E(i.body)}</p><div class="meta">${fmt(i.created)}</div><div>${tags(i)}</div>${canEdit?`<div class="ed" style="margin-top:12px"><button class="chip" data-edit="${i.id}">Edit</button><button class="chip" data-del="${i.id}">Delete</button></div>`:""}</div>`).join(""):`<div class="card"><p>${loaded?"The vault is empty.":"Opening the archive…"}</p></div>`}</div>`},
+reading(){const l=of("book").filter(match);return `<h1 class="t">The Reading Room</h1>${L("lead-reading","My own library: what I’m reading, what stayed with me, what I think.")}${addBtn("book","Add a book")}<br><br>${search("Search the library…")}<div class="list">${l.length?l.map(i=>`<div class="it" data-go="e-${i.id}"><div class="d">${E(i.status||"")}</div><div><h4>${E(i.title)}</h4><p>${E(i.author||"")}</p></div><div class="meta">${i.rating?"★".repeat(i.rating)+"☆".repeat(5-i.rating):""}</div></div>`).join(""):`<div class="empty">${loaded?"No books yet.":"Opening the archive…"}</div>`}</div>`},
+about(){return `<h1 class="t">About</h1><div class="intro" style="border:0"><div class="meta">Siddham</div><div>${P("about-me","I’m a young musician and a curious learner who doesn’t want to be only one thing. I care about music, art, fashion, visual aesthetics and understanding how the world and people work.\n\nI want to make rock, pop, R&B and hip-hop. I want to try on different ways of expressing myself and keep what fits.\n\nI haven’t reached anywhere. This site is the record of the trying: what I read, what I make, what I get wrong, what changes my mind.")}</div></div>`},
+entry(i){if(!i)return `<div class="empty">${loaded?"That entry doesn’t exist.":"Opening the archive…"}</div>`;
+const img=imgs(i).map(x=>`<img src="${E(BLOB(x))}" alt="">`).join("");
+const extra=i.type==="book"?`<p class="meta">${E(i.author||"")} · ${E(i.status||"")} ${i.rating?"· "+"★".repeat(i.rating):""}</p>${i.fav?`<h3 class="sec">Favourite ideas</h3><div class="body">${paras(i.fav)}</div>`:""}${i.notes?`<h3 class="sec">Notes</h3><div class="body">${paras(i.notes)}</div>`:""}<h3 class="sec">Reflection</h3>`:"";
+return `<article class="art"><a class="meta" href="#${i.type==="book"?"reading":i.type==="track"?"lab":"journal"}">← Back</a><div class="meta" style="margin-top:30px">${E(i.cat||TYPES[i.type])}${i.type==="journal"&&i.author?" · on "+E(i.author):""} · ${fmt(i.created)} · ${mins(i.body)}</div><h1>${E(i.title)}</h1>${img}${extra}<div class="body">${paras(i.body)}</div><div style="margin-top:30px">${tags(i)}</div>${canEdit?`<div class="ed"><button class="btn" data-edit="${i.id}">Edit</button><button class="btn g" data-del="${i.id}">Delete</button></div>`:""}</article>`}
+};
+function render(){const h=(location.hash||"#home").slice(1);const k=h.startsWith("e-")?"entry":(V[h]?h:"home");
+$("#nav").innerHTML=NAV.map(([r,l])=>`<a href="#${r}" class="${k===r?"on":""}">${l}</a>`).join("");
+$("#m").innerHTML=k==="entry"?V.entry(items.find(i=>i.id===h.slice(2))):V[k]();
+$("#adm").innerHTML=canEdit?`Editor mode · <button id="lo">Log out</button>`:`<button id="li">Editor login</button>`;
+{const m=$("#m"),n=(h.length*7+h.charCodeAt(0))%QS.length,mk=i=>`<blockquote class="q">“${E(QS[i%QS.length][0])}”<cite>— ${E(QS[i%QS.length][1])}</cite></blockquote>`;const a=m.querySelector(".t,.mq");if(a)a.insertAdjacentHTML("afterend",mk(n));m.insertAdjacentHTML("beforeend",mk(n+5));if(h==="vault"&&canEdit){m.insertAdjacentHTML("beforeend",`<div class="vg"><div class="meta">Quote vault · ${allQ().length} in rotation</div><textarea id="qb" style="min-height:120px;font-size:15px" placeholder="One per line:  quote | author"></textarea><button class="btn" id="qadd">Add quotes</button></div>`);$("#qadd").onclick=async()=>{const ls=$("#qb").value.split("\n").map(s=>s.trim()).filter(Boolean);try{for(let x=0;x<ls.length;x+=25)await Promise.all(ls.slice(x,x+25).map(l=>db.collection("items").add({type:"quote",body:l,created:Date.now()})));$("#qb").value=""}catch(err){alert("Could not save: "+(err.message||err.code))}}}}
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.06});document.querySelectorAll(".it,.card,.t,.mq,.q").forEach(n=>{n.classList.add("rv");io.observe(n)})}
+}
+function go(){view={q:"",cat:""};render();scrollTo(0,0)}
+addEventListener("hashchange",go);
+if(matchMedia("(pointer:fine)").matches){const c=document.createElement("div");c.id="cur";document.body.append(c);addEventListener("pointermove",e=>{c.style.left=e.clientX+"px";c.style.top=e.clientY+"px"});document.addEventListener("pointerover",e=>c.classList.toggle("big",!!e.target.closest?.("a,button,.it,.card,.tl,.chip")))}
+addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;document.querySelectorAll("#col .tl").forEach(t=>t.style.translate=`${-x*t.dataset.d}px ${-y*t.dataset.d}px`);document.querySelectorAll(".btn").forEach(n=>n.style.transform="");const b=e.target.closest?.(".btn");if(b){const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`}});
+const pg=document.createElement("div");pg.id="pg";document.body.append(pg);addEventListener("scroll",()=>{pg.style.width=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100+"%"},{passive:true});
+const RW=["Philosophy","Music","Cinema","Science","Body","Literature","Life"];setInterval(()=>{const a=allQ(),pk=()=>a[Math.floor(Math.random()*a.length)];document.querySelectorAll(".q").forEach(q=>{const p=pk();q.style.opacity=0;setTimeout(()=>{q.innerHTML=`“${E(p[0])}”<cite>— ${E(p[1])}</cite>`;q.style.opacity=1},500)});const f=$("#fq");if(f){const p=pk();f.textContent=`“${p[0]}” — ${p[1]}`}},12000);let wi=0;setInterval(()=>{const r=$("#rw");if(r){wi=(wi+1)%RW.length;r.textContent=RW[wi]}},1600);
+document.addEventListener("input",e=>{if(e.target.id==="q"){view.q=e.target.value;const p=$("#m").scrollTop;render();const q=$("#q");q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-go],[data-k],[data-q],[data-cat],[data-new],[data-edit],[data-del],[data-txt],#qs");if(!t)return;
+if(t.dataset.go)location.hash=t.dataset.go;
+else if(t.dataset.k){view[t.dataset.k]=t.dataset.v;render()}
+else if(t.dataset.q){view.q=t.dataset.q;render()}
+else if(t.dataset.cat){location.hash="journal";setTimeout(()=>{view.cat=t.dataset.cat;render()},0)}
+else if(t.dataset.txt)txtForm(t.dataset.txt);else if(t.dataset.new)form(t.dataset.new);
+else if(t.dataset.edit)form(null,items.find(i=>i.id===t.dataset.edit));
+else if(t.dataset.del){if(!confirm("Delete this permanently?"))return;await db.collection("items").doc(t.dataset.del).delete();if(location.hash.startsWith("#e-"))location.hash="journal"}
+else if(t.id==="qs"){const b=$("#qi").value.trim();if(!b)return;await save({type:"idea",title:b.slice(0,50),body:b,tags:$("#qt").value.split(",").map(s=>s.trim()).filter(Boolean),created:Date.now()});}
+});
+async function save(d,id){try{const c=db.collection("items");if(id)await c.doc(id).set(d);else await c.add(d)}catch(err){alert("Could not save: "+(err.message||err.code))}}
+function txtForm(k){const d=$("#dlg");d.innerHTML=`<h3 class="sec" style="margin-top:0">Edit text</h3><textarea id="f-b" style="min-height:180px">${E(tx(k,DEF[k]))}</textarea><div class="ed"><button class="btn" id="f-ok">Save</button><button class="btn g" id="f-x">Cancel</button></div>`;d.showModal();$("#f-x").onclick=()=>d.close();$("#f-ok").onclick=async()=>{await save({type:"site",body:$("#f-b").value,created:Date.now()},k);d.close()}}
+function form(type,i){const d=$("#dlg");type=type||i.type;i=i||{};const cur=imgs(i);
+const catOpts=(type==="track"?GEN:allCats()).map(c=>`<option ${i.cat===c?"selected":""}>${E(c)}</option>`).join("");
+d.innerHTML=`<h3 class="sec" style="margin-top:0">${i.id?"Edit":"New"} · ${TYPES[type]}</h3>
+<input id="f-t" placeholder="${type==="book"?"Title":"Title"}" value="${E(i.title)}">
+${type==="book"?`<div class="r"><input id="f-a" placeholder="Author" value="${E(i.author)}"><select id="f-s">${["Want to read","Reading","Finished","Abandoned"].map(s=>`<option ${i.status===s?"selected":""}>${s}</option>`).join("")}</select></div><select id="f-r">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${i.rating==n?"selected":""}>${n?n+" stars":"No rating yet"}</option>`).join("")}</select><textarea id="f-f" style="min-height:80px;font-size:16px" placeholder="Favourite ideas">${E(i.fav)}</textarea><textarea id="f-n" style="min-height:80px;font-size:16px" placeholder="Important notes">${E(i.notes)}</textarea>`:`<div class="r"><select id="f-c">${catOpts}</select><input id="f-nc" placeholder="…or a new category"></div>`}
+${type==="track"?`<select id="f-s">${["Idea","In progress","Demo","Unreleased","Released"].map(s=>`<option ${i.status===s?"selected":""}>${s}</option>`).join("")}</select>`:""}
+${type==="journal"?`<input id="f-au" placeholder="Author / thinker this is about (adds them to the Voices on Home)" value="${E(i.author)}">`:""}<textarea id="f-b" placeholder="${type==="book"?"My reflection":"Write…"}">${E(i.body)}</textarea>
+<input id="f-g" placeholder="tags, comma separated" value="${E((i.tags||[]).join(", "))}">
+${assets?`<div class="meta" style="margin-bottom:6px">Photos (untick to remove)</div>${cur.map((x,n)=>`<label class="tag"><input type="checkbox" class="f-k" value="${E(x)}" checked style="width:auto;margin:0 6px 0 0">photo ${n+1}</label>`).join("")}<input type="file" id="f-i" accept="image/*" multiple>`:""}
+<div class="ed"><button class="btn" id="f-ok">Publish</button><button class="btn g" id="f-x">Cancel</button></div>`;
+d.showModal();$("#f-x").onclick=()=>d.close();
+$("#f-ok").onclick=async()=>{const g=id=>$(id)?.value.trim();let imgsNew=assets?[...document.querySelectorAll(".f-k")].filter(c=>c.checked).map(c=>c.value):cur;const fs=[...($("#f-i")?.files||[])];
+for(const f of fs){try{imgsNew.push((await assets.upload(f)).id)}catch(err){alert("Image upload failed: "+(err.message||err.code));return}}
+const o={...i,type,title:g("#f-t")||"Untitled",body:$("#f-b").value,tags:g("#f-g").split(",").map(s=>s.trim().replace(/^#/,"")).filter(Boolean),created:i.created||Date.now(),imgs:imgsNew,img:""};delete o.id;
+if(type==="book"){o.author=g("#f-a");o.status=g("#f-s");o.rating=+$("#f-r").value;o.fav=$("#f-f").value;o.notes=$("#f-n").value}else o.cat=g("#f-nc")||$("#f-c").value;
+if(type==="track")o.status=g("#f-s");if(type==="journal")o.author=g("#f-au");
+await save(o,i.id);d.close()}}
+render();
+const SB_URL="https://nsqcnilwftvmbtwjycud.supabase.co",SB_KEY="sb_publishable_Gehez6KSmpkKLh7hY0q25A_ENlO96vy";
+const BLOB=id=>SB_URL+"/storage/v1/object/public/photos/"+id;
+let sb=null,snapCb=null;
+async function load(){const {data,error}=await sb.from("items").select("id,doc");if(error){loaded=true;render();return}if(snapCb)snapCb({docs:data.map(r=>({id:r.id,data:()=>r.doc}))})}
+const need=r=>{if(r.error)throw r.error;return r.data};
+const DB={collection:()=>({
+ add:async d=>{need(await sb.from("items").insert({doc:d}));await load()},
+ doc:id=>({set:async d=>{need(await sb.from("items").upsert({id,doc:d}));await load()},delete:async()=>{need(await sb.from("items").delete().eq("id",id));await load()}}),
+ onSnapshot:cb=>{snapCb=cb;load();setInterval(load,30000)}})};
+const AS={upload:async f=>{const p=crypto.randomUUID()+"-"+f.name.replace(/[^\w.-]/g,"_");need(await sb.storage.from("photos").upload(p,f));return{id:p}}};
+async function session(){const {data}=await sb.auth.getSession();canEdit=!!data.session;assets=canEdit?AS:null;render()}
+document.addEventListener("click",async e=>{const t=e.target;if(t.id==="lo"){await sb.auth.signOut();session()}
+if(t.id==="li"){const d=$("#dlg");d.innerHTML=`<h3 class="sec" style="margin-top:0">Editor login</h3><input id="lm" type="email" placeholder="Email"><input id="lp" type="password" placeholder="Password"><div class="ed"><button class="btn" id="lg">Enter</button><button class="btn g" id="lx">Cancel</button></div>`;d.showModal();$("#lx").onclick=()=>d.close();$("#lg").onclick=async()=>{const r=await sb.auth.signInWithPassword({email:$("#lm").value.trim(),password:$("#lp").value});if(r.error){alert(r.error.message);return}d.close();session()}}});
+(async()=>{try{sb=supabase.createClient(SB_URL,SB_KEY);db=DB;await session();DB.collection().onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));loaded=true;if(!document.activeElement||!/INPUT|TEXTAREA/.test(document.activeElement.tagName))render()});setTimeout(()=>{if(!loaded){loaded=true;render()}},10000)}catch(e){loaded=true;render()}})();
+</script></body></html>
